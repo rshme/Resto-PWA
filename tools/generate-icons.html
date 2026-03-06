@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate PWA Icons</title>
+</head>
+<body>
+    <h1>PWA Icon Generator</h1>
+    <p>This page will generate the required PWA icons. Right-click on each image and save it.</p>
+    
+    <h2>192x192 Icon</h2>
+    <canvas id="icon192" width="192" height="192" style="border: 1px solid #ccc;"></canvas>
+    <br>
+    <a id="download192" download="icon-192x192.png">Download 192x192</a>
+    
+    <h2>512x512 Icon</h2>
+    <canvas id="icon512" width="512" height="512" style="border: 1px solid #ccc;"></canvas>
+    <br>
+    <a id="download512" download="icon-512x512.png">Download 512x512</a>
+
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#f97316');
+            gradient.addColorStop(1, '#ea580c');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw restaurant icon (simplified book/menu icon)
+            ctx.fillStyle = 'white';
+            const padding = size * 0.2;
+            const iconSize = size - (padding * 2);
+            
+            // Book cover
+            ctx.fillRect(padding, padding, iconSize, iconSize);
+            
+            // Orange accent
+            ctx.fillStyle = '#f97316';
+            ctx.fillRect(padding + iconSize * 0.1, padding + iconSize * 0.1, iconSize * 0.8, iconSize * 0.15);
+            
+            // Menu lines
+            const lineWidth = iconSize * 0.6;
+            const lineHeight = iconSize * 0.05;
+            const startX = padding + iconSize * 0.2;
+            const startY = padding + iconSize * 0.35;
+            const lineSpacing = iconSize * 0.12;
+            
+            ctx.fillStyle = '#9ca3af';
+            for (let i = 0; i < 4; i++) {
+                ctx.fillRect(startX, startY + (i * lineSpacing), lineWidth, lineHeight);
+            }
+            
+            return canvas.toDataURL('image/png');
+        }
+        
+        // Generate 192x192 icon
+        const icon192 = createIcon('icon192', 192);
+        document.getElementById('download192').href = icon192;
+        
+        // Generate 512x512 icon
+        const icon512 = createIcon('icon512', 512);
+        document.getElementById('download512').href = icon512;
+        
+        console.log('Icons generated! Right-click and save each image.');
+    </script>
+</body>
+</html>

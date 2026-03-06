@@ -1,0 +1,31 @@
+{
+  "name": "resto-pwa",
+  "version": "1.0.0",
+  "description": "Progressive Web App untuk menu restoran dengan fitur pencarian, filter, dark mode, dan favorit",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "pwa",
+    "restaurant",
+    "menu",
+    "food",
+    "tailwind",
+    "workbox",
+    "service-worker",
+    "offline-first"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/resto-pwa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/resto-pwa/issues"
+  },
+  "homepage": "https://github.com/yourusername/resto-pwa#readme"
+}
